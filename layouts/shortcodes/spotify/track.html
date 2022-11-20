@@ -1,20 +1,28 @@
 {{ $id := .Get 0 | default (.Get "id") }}
+{{ $theme := .Get 1 | default (.Get "theme") | default 0 }}
+{{ $size := .Get 2 | default (.Get "size") | default "compact" }}
+{{ $height := .Get "height" }}
 
 {{ if not $id }}
 	{{ errorf "spotify/track id not defined on %s" .Page.Path }}
 {{ end }}
 
-{{ $flag := "paypal-subscription-script-injected" }}
-{{ if not ($.Page.Scratch.Get $flag) }}
-	{{ $.Page.Scratch.Set $flag true }}
+{{ if not $height }}
+	{{ if eq $size "compact" }}
+		{{ $height = 152 }}
+	{{ else if eq $size "normal" }}
+		{{ $height = 352 }}
+	{{ else }}
+		{{ errorf "spotify/track size %q unknown on %s" $size .Page.Path }}
+	{{ end }}
 {{ end }}
 
 <iframe
 	style="border-radius:12px"
-	src="https://open.spotify.com/embed/track/{{ $id }}"
+	src="https://open.spotify.com/embed/track/{{ $id }}?theme={{ $theme }}"
 	width="100%"
-	height="380"
+	height="{{ $height }}"
 	frameBorder="0"
-	allowfullscreen=""
 	allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+	loading="lazy"
 ></iframe>

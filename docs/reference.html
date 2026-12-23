@@ -1,0 +1,44 @@
+<!-- raw HTML omitted -->
+<h1>Reference</h1>
+<p>The partials, shortcodes and render hooks of <code>github.com/faetools/module-spotify</code>, as their contracts document them.</p>
+<h2>Shortcodes</h2>
+<ul>
+<li><a href="#spotifytrack">spotify/track</a> embeds Spotify's player for the track id, in theme 0, the default, or 1, and of size compact, the default, 152 pixels high, or normal, 352 pixels high, unless height gives its height.</li>
+</ul>
+<h3>spotify/track</h3>
+<p>spotify/track embeds Spotify's player for the track id, in theme 0, the
+default, or 1, and of size compact, the default, 152 pixels high, or normal,
+352 pixels high, unless height gives its height. It fails without id or for
+another size.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Position</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>0</td>
+<td><code>string</code></td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td>1</td>
+<td><code>int</code>, optional</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td>2</td>
+<td><code>string</code>, optional</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td></td>
+<td><code>int</code>, optional</td>
+</tr>
+</tbody>
+</table>
+<p>Defined in <a href="../layouts/shortcodes/spotify/track.html"><code>layouts/shortcodes/spotify/track.html</code></a>.</p>

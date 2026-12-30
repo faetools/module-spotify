@@ -3,6 +3,31 @@
 
 [![Template Reference](https://img.shields.io/badge/reference-templates-blue)](docs/reference.md) ![Template Coverage](https://img.shields.io/badge/template_coverage-100%25-brightgreen)
 
+<h3 align="center">Spotify songs in Hugo pages</h3>
+
+A Hugo module with a shortcode that shows Spotify's player for a song in a page, small or large.
+
+## Usage
+
+Import the module in the configuration of the site or module:
+
+```yaml
+module:
+  imports:
+    - path: github.com/faetools/module-spotify
+```
+
+Then give `spotify/track` the ID in the song's address, here `https://open.spotify.com/track/7cdy4PbCdDZZNjyxoZyE0c`:
+
+```go-html-template
+{{< spotify/track 7cdy4PbCdDZZNjyxoZyE0c >}}
+
+{{< spotify/track id=7cdy4PbCdDZZNjyxoZyE0c size=normal theme=1 >}}
+```
+
+`size` is `compact`, if not set, or `normal`, or give a `height` in pixels. `theme` is `0`, if not set, or `1`, as Spotify numbers its colours.
+
 ## Additional Information
 
 - [**Template Reference**](docs/reference.md): the partials, shortcodes and render hooks, as their contracts document them.
+- [**Roadmap**](docs/roadmap.md): what is planned and not yet done.

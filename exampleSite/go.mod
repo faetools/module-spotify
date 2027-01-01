@@ -1,6 +1,6 @@
 module github.com/faetools/module-spotify/exampleSite
 
-go 1.23.2
+go 1.27
 
 replace github.com/faetools/module-spotify => ../
 
